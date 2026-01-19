@@ -1,0 +1,56 @@
+version: 0.2
+
+env:
+  variables:
+    AWS_DEFAULT_REGION: ap-south-1
+    AWS_ACCOUNT_ID: "180294197726"
+    ECR_REPOSITORY: voice-ai-playground
+    IMAGE_TAG: latest
+  parameter-store:
+    # Optional: Store sensitive values in Parameter Store
+    # OPENAI_API_KEY: /voice-ai/backend/openai-api-key
+
+phases:
+  pre_build:
+    commands:
+      - echo Logging in to Amazon ECR...
+      - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com
+      - REPOSITORY_URI=$AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/$ECR_REPOSITORY
+      - COMMIT_HASH=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c 1-7)
+      - IMAGE_TAG=${IMAGE_TAG:-${COMMIT_HASH}}
+      - echo Repository URI is $REPOSITORY_URI
+      - echo Image tag is $IMAGE_TAG
+      - echo Build started on `date`
+      - echo Working directory: $(pwd)
+      - echo Verifying backend directory exists...
+      - ls -la core-voice-ai-backend/ || (echo "Error: core-voice-ai-backend directory not found" && exit 1)
+
+  build:
+    commands:
+      - echo Build started on `date`
+      - echo Building the Docker image...
+      - cd core-voice-ai-backend
+      - docker build -t $ECR_REPOSITORY:$IMAGE_TAG -f Dockerfile .
+      - docker tag $ECR_REPOSITORY:$IMAGE_TAG $REPOSITORY_URI:$IMAGE_TAG
+      - docker tag $ECR_REPOSITORY:$IMAGE_TAG $REPOSITORY_URI:latest
+      # Optionally tag with commit hash for traceability
+      - docker tag $ECR_REPOSITORY:$IMAGE_TAG $REPOSITORY_URI:$COMMIT_HASH
+      - echo Build completed on `date`
+
+  post_build:
+    commands:
+      - echo Build completed on `date`
+      - echo Pushing the Docker images...
+      - docker push $REPOSITORY_URI:$IMAGE_TAG
+      - docker push $REPOSITORY_URI:latest
+      - docker push $REPOSITORY_URI:$COMMIT_HASH
+      - echo Writing image definitions file...
+      - printf '{"ImageURI":"%s"}' $REPOSITORY_URI:$IMAGE_TAG > imageDetail.json
+      - echo Image URI: $REPOSITORY_URI:$IMAGE_TAG
+      - echo Image URI (latest): $REPOSITORY_URI:latest
+      - echo Image URI (commit): $REPOSITORY_URI:$COMMIT_HASH
+
+artifacts:
+  files:
+    - core-voice-ai-backend/imageDetail.json
+  name: voice-ai-backend-image

@@ -1,0 +1,27 @@
+{
+  "name": "core-frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/check-node.js && node scripts/copy-vad-assets.js",
+    "dev": "vite --host --port 5173",
+    "prebuild": "node scripts/check-node.js && node scripts/copy-vad-assets.js",
+    "build": "vite build",
+    "prepreview": "node scripts/check-node.js",
+    "preview": "vite preview --host --port 5173"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@ricky0123/vad-web": "^0.0.30",
+    "onnxruntime-web": "^1.23.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.11"
+  }
+}

@@ -1,0 +1,269 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0f14;
+  --panel: #0f1620;
+  --muted: #8aa0b6;
+  --text: #e7eef7;
+  --border: #1b2a3a;
+  --ok: #1db954;
+  --warn: #ffcc00;
+  --err: #ff5d5d;
+  --btn: #1a2634;
+  --btn2: #121a25;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji",
+    "Segoe UI Emoji";
+}
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.subtitle {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  min-height: 120px;
+}
+
+.card.full {
+  grid-column: 1 / -1;
+}
+
+.cardTitle {
+  font-weight: 700;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.rowWrap {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.btn,
+.btnSecondary {
+  border: 1px solid var(--border);
+  background: var(--btn);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btnSecondary {
+  background: var(--btn2);
+  font-weight: 600;
+}
+
+.btn:disabled,
+.btnSecondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.badge {
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.badge-ok {
+  border-color: rgba(29, 185, 84, 0.4);
+  color: var(--ok);
+}
+.badge-warn {
+  border-color: rgba(255, 204, 0, 0.4);
+  color: var(--warn);
+}
+.badge-muted {
+  border-color: rgba(138, 160, 182, 0.35);
+  color: var(--muted);
+}
+
+.warn {
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 204, 0, 0.35);
+  color: var(--warn);
+  background: rgba(255, 204, 0, 0.06);
+  font-size: 13px;
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 10px;
+  padding: 6px 0;
+  border-top: 1px dashed rgba(27, 42, 58, 0.65);
+}
+.kv:first-of-type {
+  border-top: none;
+}
+
+.k {
+  color: var(--muted);
+  font-size: 12px;
+}
+.v {
+  font-size: 13px;
+  min-width: 0;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+    monospace;
+  font-size: 12px;
+  color: #cfe2ff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.input,
+.inputSmall {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: #0b1119;
+  color: var(--text);
+  border-radius: 10px;
+  padding: 9px 10px;
+  outline: none;
+}
+
+.inputSmall {
+  width: 140px;
+}
+
+.unit {
+  margin-left: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.chk {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.log {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.logEmpty {
+  padding: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.logRow {
+  display: grid;
+  grid-template-columns: 200px 220px 1fr;
+  gap: 10px;
+  padding: 10px 12px;
+  border-top: 1px solid rgba(27, 42, 58, 0.65);
+}
+.logRow:first-child {
+  border-top: none;
+}
+
+.logTs {
+  color: var(--muted);
+  font-size: 12px;
+}
+.logEvt {
+  font-weight: 700;
+  font-size: 12px;
+}
+.logDetail {
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.log-info .logEvt {
+  color: #b7d3ff;
+}
+.log-warn .logEvt {
+  color: var(--warn);
+}
+.log-error .logEvt {
+  color: var(--err);
+}
+
+@media (max-width: 980px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .logRow {
+    grid-template-columns: 1fr;
+  }
+  .mono {
+    white-space: normal;
+  }
+  .kv {
+    grid-template-columns: 140px 1fr;
+  }
+}
+
